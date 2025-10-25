@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="so">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Samale Hotel System - Dashboard</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --accent:#0b66ff;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.7);
+      --radius:12px;
+      --max:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#eef3ff 0%, var(--bg) 100%);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max);
+      background:transparent;
+    }
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:48px;
+      height:48px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#3aa0ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:18px;
+      box-shadow:0 6px 20px rgba(11,102,255,0.18);
+    }
+    h1{margin:0;font-size:18px}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    /* Layout */
+    .layout{
+      display:grid;
+      grid-template-columns:250px 1fr;
+      gap:18px;
+    }
+
+    /* Sidebar */
+    nav.sidebar{
+      position:sticky;
+      top:24px;
+      align-self:start;
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+    }
+    .menu{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+    .menu button{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      width:100%;
+      border:0;
+      background:transparent;
+      padding:10px;
+      border-radius:10px;
+      cursor:pointer;
+      color:#0f172a;
+      font-weight:600;
+      text-align:left;
+    }
+    .menu button:hover{background:linear-gradient(90deg, rgba(11,102,255,0.06), transparent)}
+    .menu button.active{background:linear-gradient(90deg,var(--accent)20%, transparent 60%); color: white; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.06)}
+    .small{font-size:12px;color:var(--muted);font-weight:500}
+
+    /* Main content */
+    main.card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.06);
+    }
+    .grid{
+      display:grid;
+      gap:14px;
+      grid-template-columns:repeat(3,1fr);
+    }
+    .stat{
+      background:linear-gradient(180deg, rgba(11,102,255,0.06), rgba(11,102,255,0.02));
+      padding:12px;
+      border-radius:10px;
+      min-height:68px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:6px;
+    }
+    .stat .num{font-size:18px;font-weight:700}
+    .section{
+      margin-top:14px;
+      display:grid;
+      gap:12px;
+    }
+
+    /* Rooms list */
+    .rooms{display:grid;gap:12px}
+    .room{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:10px;
+      background:var(--glass);
+      border-radius:10px;
+    }
+    .room img{width:110px;height:70px;object-fit:cover;border-radius:8px}
+    .room .meta{flex:1}
+    .room .meta h4{margin:0;font-size:15px}
+    .room .meta p{margin:4px 0 0 0;color:var(--muted);font-size:13px}
+
+    /* Booking form */
+    .booking{display:flex;gap:12px;flex-wrap:wrap}
+    .booking .col{flex:1;min-width:180px}
+    input, select{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #e6eefc;
+      background:white;
+      font-size:14px;
+    }
+    button.cta{
+      background:var(--accent);
+      color:white;
+      border:0;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+    }
+
+    /* Table */
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+    }
+    th, td{padding:10px;text-align:left;border-bottom:1px solid #f1f5f9}
+    th{color:var(--muted);font-weight:700;font-size:13px}
+
+    footer.meta{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:right;
+    }
+
+    /* Responsive */
+    @media(max-width:880px){
+      .layout{grid-template-columns:1fr}
+      nav.sidebar{position:relative;display:flex;flex-direction:row;gap:8px;overflow:auto;padding:8px}
+      .menu{flex-direction:row}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .room img{width:90px;height:60px}
+    }
+    @media(max-width:520px){
+      .grid{grid-template-columns:1fr}
+      .booking{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SG</div>
+        <div>
+          <h1>Samale Hotel System</h1>
+          <p class="lead">Dashboard - Maamulka Huteelka</p>
+        </div>
+      </div>
+      <div class="user small">Logged in: <strong>Mubarik</strong></div>
+    </header>
+
+    <div class="layout">
+      <nav class="sidebar" aria-label="Main menu">
+        <ul class="menu" id="menu">
+          <li><button class="active" data-view="dashboard">Dashboard</button></li>
+          <li><button data-view="rooms">Rooms</button></li>
+          <li><button data-view="booking">Booking</button></li>
+          <li><button data-view="customers">Customers</button></li>
+          <li><button data-view="employees">Employees</button></li>
+          <li><button data-view="reports">Reports</button></li>
+        </ul>
+      </nav>
+
+      <main class="card" id="main">
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="view">
+          <div class="grid">
+            <div class="stat">
+              <div class="small">Total Rooms</div>
+              <div class="num">42</div>
+            </div>
+            <div class="stat">
+              <div class="small">Occupied</div>
+              <div class="num">28</div>
+            </div>
+            <div class="stat">
+              <div class="small">Today Bookings</div>
+              <div class="num">12</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 style="margin:0">Available Rooms</h3>
+            <div class="rooms" id="roomsList">
+              <!-- example rooms -->
+              <div class="room">
+                <img src="https://picsum.photos/300/200?random=101" alt="room">
+                <div class="meta">
+                  <h4>Room 101 — Single</h4>
+                  <p class="small">Price: $35 / night • Status: Available</p>
+                </div>
+                <div class="small"> <button class="cta" onclick="alert('Book Room 101')">Book</button></div>
+              </div>
+
+              <div class="room">
+                <img src="https://picsum.photos/300/200?random=102" alt="room">
+                <div class="meta">
+                  <h4>Room 202 — Double</h4>
+                  <p class="small">Price: $60 / night • Status: Occupied</p>
+                </div>
+                <div class="small"> <button onclick="alert('Viewing Room 202')">View</button></div>
+              </div>
+
+              <div class="room">
+                <img src="https://picsum.photos/300/200?random=103" alt="room">
+                <div class="meta">
+                  <h4>Suite 301 — Deluxe</h4>
+                  <p class="small">Price: $120 / night • Status: Available</p>
+                </div>
+                <div class="small"> <button class="cta" onclick="alert('Book Suite 301')">Book</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROOMS -->
+        <section id="rooms" class="view" style="display:none">
+          <h2 style="margin-top:0">Rooms Management</h2>
+          <p class="small">Liiska qolalka, darajada, iyo qiimaha.</p>
+          <div class="section">
+            <div style="overflow:auto">
+              <table>
+                <thead><tr><th>Room</th><th>Type</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td>101</td><td>Single</td><td>$35</td><td>Available</td><td><button onclick="alert('Edit 101')">Edit</button></td></tr>
+                  <tr><td>202</td><td>Double</td><td>$60</td><td>Occupied</td><td><button onclick="alert('Edit 202')">Edit</button></td></tr>
+                  <tr><td>301</td><td>Suite</td><td>$120</td><td>Available</td><td><button onclick="alert('Edit 301')">Edit</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOOKING -->
+        <section id="booking" class="view" style="display:none">
+          <h2 style="margin-top:0">New Booking</h2>
+          <p class="small">Geli macluumaadka martida si aad u diiwaangeliso booking.</p>
+
+          <div class="section">
+            <form onsubmit="event.preventDefault(); submitBooking()">
+              <div class="booking">
+                <div class="col"><label class="small">Guest Name</label><input id="guestName" placeholder="Magaca martida" required></div>
+                <div class="col"><label class="small">Room</label>
+                  <select id="selectRoom">
+                    <option value="101">101 - Single</option>
+                    <option value="202">202 - Double</option>
+                    <option value="301">301 - Suite</option>
+                  </select>
+                </div>
+                <div class="col"><label class="small">Check-in</label><input type="date" id="checkin" required></div>
+                <div class="col"><label class="small">Check-out</label><input type="date" id="checkout" required></div>
+                <div style="display:flex;align-items:end"><button class="cta" type="submit">Reserve</button></div>
+              </div>
+            </form>
+          </div>
+
+          <div class="section">
+            <h3>Today's Bookings</h3>
+            <table>
+              <thead><tr><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th></tr></thead>
+              <tbody id="bookingsTable">
+                <tr><td>Abdullahi</td><td>202</td><td>2025-10-25</td><td>2025-10-27</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section id="customers" class="view" style="display:none">
+          <h2 style="margin-top:0">Customers</h2>
+          <p class="small">Macluumaadka martida iyo taariikhda bookings.</p>
+          <div class="section">
+            <table>
+              <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Bookings</th></tr></thead>
+              <tbody>
+                <tr><td>Abdullahi</td><td>+252-61-xxxxxxx</td><td>abd@example.com</td><td>3</td></tr>
+                <tr><td>Fartun</td><td>+252-61-xxxxxxx</td><td>fartun@example.com</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- EMPLOYEES -->
+        <section id="employees" class="view" style="display:none">
+          <h2 style="margin-top:0">Employees</h2>
+          <p class="small">Liiska shaqaalaha iyo doorkooda.</p>
+          <div class="section">
+            <table>
+              <thead><tr><th>Name</th><th>Role</th><th>Phone</th></tr></thead>
+              <tbody>
+                <tr><td>Ali Hussein</td><td>Manager</td><td>+252-61-xxxxxxx</td></tr>
+                <tr><td>Sahra</td><td>Receptionist</td><td>+252-61-xxxxxxx</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="view" style="display:none">
+          <h2 style="margin-top:0">Reports</h2>
+          <p class="small">Warbixin guud: dakhliga, occupancy, iyo bookings.</p>
+          <div class="section">
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <div style="flex:1;min-width:220px;padding:12px;background:var(--glass);border-radius:10px">
+                <div class="small">Monthly Revenue</div>
+                <div style="font-weight:700;font-size:18px">$8,450</div>
+              </div>
+              <div style="flex:1;min-width:220px;padding:12px;background:var(--glass);border-radius:10px">
+                <div class="small">Occupancy Rate</div>
+                <div style="font-weight:700;font-size:18px">66%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="meta">Template | Samale Group • Simple Hotel Management UI</footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Simple view switcher
+    document.getElementById('menu').addEventListener('click', function(e){
+      if(e.target && e.target.tagName === 'BUTTON'){
+        document.querySelectorAll('#menu button').forEach(b=>b.classList.remove('active'));
+        e.target.classList.add('active');
+        const view = e.target.getAttribute('data-view');
+        document.querySelectorAll('.view').forEach(s=> s.style.display = 'none');
+        const sel = document.getElementById(view);
+        if(sel) sel.style.display = 'block';
+      }
+    });
+
+    function submitBooking(){
+      const name = document.getElementById('guestName').value || 'Guest';
+      const room = document.getElementById('selectRoom').value;
+      const ci = document.getElementById('checkin').value;
+      const co = document.getElementById('checkout').value;
+      const tbody = document.getElementById('bookingsTable');
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>'+name+'</td><td>'+room+'</td><td>'+ci+'</td><td>'+co+'</td>';
+      tbody.appendChild(tr);
+      alert('Booking reserved for ' + name + ' (Room ' + room + ')');
+      // clear form
+      document.getElementById('guestName').value='';
+      document.getElementById('checkin').value='';
+      document.getElementById('checkout').value='';
+    }
+  </script>
+</body>
+</html>
